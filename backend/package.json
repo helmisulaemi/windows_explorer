@@ -1,0 +1,21 @@
+{
+  "name": "backend",
+  "version": "1.0.50",
+  "scripts": {
+    "test": "bun test",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.2",
+    "@prisma/adapter-mariadb": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "elysia": "latest",
+    "mariadb": "^3.5.3"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "dotenv": "^17.4.2",
+    "prisma": "^7.8.0"
+  },
+  "module": "src/index.js"
+}

@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Folder {
+  id   String @id @default(cuid())
+  name String @db.VarChar(255)
+
+  parentId String?  @map("parent_id")
+  parent   Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Folder[] @relation("FolderTree")
+
+  files File[]
+
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([parentId], map: "idx_folders_parent_id")
+  @@index([parentId, sortOrder], map: "idx_folders_parent_sort")
+  @@index([parentId, name], map: "idx_folders_parent_name")
+  @@map("folders")
+}
+
+model File {
+  id   String @id @default(cuid())
+  name String @db.VarChar(255)
+
+  folderId String @map("folder_id")
+  folder   Folder @relation(fields: [folderId], references: [id], onDelete: Restrict)
+
+  sizeBytes BigInt  @default(0) @map("size_bytes")
+  mimeType  String? @map("mime_type") @db.VarChar(255)
+  extension String? @db.VarChar(32)
+
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([folderId, name], map: "uq_files_folder_name")
+  @@index([folderId], map: "idx_files_folder_id")
+  @@index([folderId, sortOrder], map: "idx_files_folder_sort")
+  @@map("files")
+}
